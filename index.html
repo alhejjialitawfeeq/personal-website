@@ -210,7 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
     </div>
     <dl class="stats">
       <div><dt lang="en">GPA</dt><dt lang="ar">المعدل</dt><dd><bdi dir="ltr">4.43<small>/5</small></bdi></dd></div>
-      <div><dt lang="en">Projects</dt><dt lang="ar">مشاريع</dt><dd>4</dd></div>
+      <div><dt lang="en">Projects</dt><dt lang="ar">مشاريع</dt><dd>5</dd></div>
       <div><dt lang="en">Certificates</dt><dt lang="ar">شهادات</dt><dd>6</dd></div>
       <div><dt lang="en">Graduating</dt><dt lang="ar">التخرج</dt><dd style="white-space:nowrap"><small lang="en">Jun </small><small lang="ar">يونيو </small>2027</dd></div>
     </dl>
@@ -306,6 +306,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
   const bl=(o,l)=>`<span lang="${l}">${o}</span>`;
   const feature=`<article class="card feat"><a class="fimg" href="BOOM-poster.pdf" target="_blank" rel="noopener"><img src="boom-cover.jpg" alt="BOOM project poster — Bed Occupancy Optimization Management"></a><div class="fbody"><span class="flag">${bl('Featured project','en')}${bl('مشروع مميز','ar')}</span><h3>${bl(boom.en.t,'en')}${bl(boom.ar.t,'ar')}</h3><p>${bl(boom.en.d,'en')}${bl(boom.ar.d,'ar')}</p><ul class="pts" lang="en">${boom.en.pts.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="pts" lang="ar">${boom.ar.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="team">${bl(boom.en.team,'en')}${bl(boom.ar.team,'ar')}</p><a class="more" href="BOOM-poster.pdf" target="_blank" rel="noopener"><span lang="en">${boom.en.link} →</span><span lang="ar">${boom.ar.link} ←</span></a><div class="chips">${boom.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div></article>`;
   const projects=[
+    {thumb:'<svg viewBox="0 0 150 100" width="150" height="100"><path d="M14 12v76h124" stroke="#a3a6a8" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="20" y="20" width="30" height="12" rx="3" fill="#cf4b47"/><rect x="20" y="38" width="54" height="12" rx="3" fill="#d9773c"/><rect x="20" y="56" width="82" height="12" rx="3" fill="#c9a43a"/><rect x="20" y="74" width="110" height="10" rx="3" fill="#3f9b6e"/><path d="M90 14v74" stroke="#2a2f33" stroke-width="3" stroke-dasharray="5 4"/></svg>',url:'https://alhejjialitawfeeq.github.io/bia-tool/',
+     en:['BIA Tool – Business Impact Analysis','A free bilingual web tool informed by ISO 22301 and ISO/TS 22317 principles. It calculates MTPD and RTO, ranks processes by priority, flags single points of failure and generates a management-ready report.','Try the tool'],
+     ar:['أداة تحليل أثر الأعمال (BIA)','أداة ويب مجانية بالعربي والإنجليزي، استرشدتُ فيها بمبادئ ISO 22301 وISO/TS 22317. تحسب أقصى مدة توقف مقبولة (MTPD) وهدف وقت الاستعادة (RTO)، وترتّب العمليات حسب الأولوية، وتكشف نقاط الفشل المنفردة، وتُصدر تقريراً جاهزاً للإدارة.','جرّب الأداة'],
+     chips:['Business Continuity','BIA','ISO 22301']},
     {thumb:'<img src="calc-shot.jpg" alt="Risk Matrix Calculator screenshot">',url:'https://alhejji-risk-matrix.netlify.app',
      en:['Risk Matrix Calculator','An interactive web tool that scores risks by probability × impact and classifies them into risk levels on a heat map.','Open the tool'],
      ar:['حاسبة مصفوفة المخاطر','أداة ويب تفاعلية تحسب درجة الخطر (الاحتمالية × الأثر) وتصنّفه إلى مستويات على خريطة حرارية.','افتح الأداة'],

@@ -136,9 +136,9 @@ html[lang=ar] .stats dd{text-align:right}
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:right top}
 .card .thumb img[src*=tg]{object-position:left top}
 .card .thumb img[src*=boom]{object-position:left top}
-.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:24px;align-items:stretch}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:28px;padding:24px;align-items:center}
 .fimg{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);direction:ltr}
-.fimg img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;object-position:left top}
+.fimg img{display:block;width:100%;height:auto}
 .fbody{display:flex;flex-direction:column;gap:10px}
 .flag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);background:#fbeee8;border-radius:999px;padding:3px 12px}
 .card.feat h3{font-size:22px}
@@ -146,7 +146,7 @@ html[lang=ar] .stats dd{text-align:right}
 .pts li::marker{color:var(--acc)}
 html[lang=en] .pts[lang=ar],html[lang=ar] .pts[lang=en]{display:none}
 .team{font-size:14px!important;color:var(--mute)}
-@media(max-width:860px){.card.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.card.feat{grid-template-columns:minmax(0,1fr)}.fimg{width:100%;max-width:440px;justify-self:center}}
 .caps{text-transform:uppercase;letter-spacing:.02em}
 .card a.more{font-weight:600;color:var(--acc);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .card a.more:hover{text-decoration:underline}

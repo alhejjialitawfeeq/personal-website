@@ -36,8 +36,8 @@
    PICTURE: a live 5x5 likelihood x impact heat map with his own risks R1–R3 plotted
    COLOUR and TYPE: dark graphite ground, warm paper text, heat-map scale as the only colour; IBM Plex Sans + Plex Arabic
    LAYOUT: sticky nav, hero (identity + matrix), about/focus, projects, education, contact, footer */
-:root{color-scheme:light;--bg:#ffffff;--bg2:#f3f4f6;--card:#ffffff;--line:#e2e5e9;--ink:#15181c;--mute:#5a6169;
---g:#3f9b6e;--y:#c9a43a;--o:#d9773c;--r:#cf4b47;--acc:#c94f2c}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#F1F6FB;--card:#ffffff;--line:#E2E8F0;--ink:#0B1B2E;--mute:#475569;
+--g:#3f9b6e;--y:#c9a43a;--o:#d9773c;--r:#cf4b47;--acc:#1E3A5F;--acc-h:#152B47;--sky:#4BA9E0;--sky-soft:#DBEEFB}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -54,7 +54,8 @@ h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
 h3{font-size:19px;line-height:1.3}
 p{margin:0 0 14px;max-width:66ch}
 .lead{font-size:18px;color:var(--mute)}
-.kicker{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px;display:block}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--sky)}
 
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -65,8 +66,8 @@ nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);fle
 .links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
 .links a:hover{color:var(--ink);background:var(--card)}
 .lang{font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
-.lang:hover{border-color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lang:hover{border-color:var(--sky);background:var(--sky-soft)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -78,8 +79,9 @@ nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);fle
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost:hover{border-color:var(--ink)}
+.btn:hover{filter:none}
+.btn.main:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.btn.ghost:hover{border-color:var(--sky);background:var(--sky-soft)}
 
 .side{justify-self:end;width:min(100%,330px);display:flex;flex-direction:column;gap:18px}
 .side .logos{margin:0;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;flex-wrap:nowrap;gap:12px}
@@ -128,11 +130,12 @@ html[lang=ar] .stats dd{text-align:right}
 .f svg{width:40px;height:40px}
 .f p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
-.card{box-shadow:0 1px 2px rgba(0,0,0,.04);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.card:hover{border-color:var(--sky)}
 .card .thumb{height:140px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;direction:ltr}
 .card p{color:var(--mute);font-size:15px;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.chip{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--sky-soft);background:var(--sky-soft);color:var(--acc)}
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:right top}
 .card .thumb img[src*=tg]{object-position:left top}
 .card .thumb img[src*=boom]{object-position:left top}
@@ -140,10 +143,10 @@ html[lang=ar] .stats dd{text-align:right}
 .fimg{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);direction:ltr}
 .fimg img{display:block;width:100%;height:auto}
 .fbody{display:flex;flex-direction:column;gap:10px}
-.flag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);background:#fbeee8;border-radius:999px;padding:3px 12px}
+.flag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);background:var(--sky-soft);border-radius:999px;padding:3px 12px}
 .card.feat h3{font-size:22px}
 .pts{margin:2px 0 0;padding-inline-start:20px;color:var(--ink);font-size:15px;display:grid;gap:4px}
-.pts li::marker{color:var(--acc)}
+.pts li::marker{color:var(--sky)}
 html[lang=en] .pts[lang=ar],html[lang=ar] .pts[lang=en]{display:none}
 .team{font-size:14px!important;color:var(--mute)}
 @media(max-width:860px){.card.feat{grid-template-columns:minmax(0,1fr)}.fimg{width:100%;max-width:440px;justify-self:center}}
@@ -174,7 +177,7 @@ html[lang=en] .pts[lang=ar],html[lang=ar] .pts[lang=en]{display:none}
 /* contact */
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:24px}
 .ct{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;display:flex;flex-direction:column;gap:4px;min-height:96px}
-.ct:hover{border-color:var(--acc)}
+.ct:hover{border-color:var(--sky);background:#F7FBFE}
 .ct small{color:var(--mute);font-size:14px}
 .ct b{overflow-wrap:anywhere;font-weight:600;direction:ltr;text-align:start}
 html[lang=ar] .ct b{text-align:right}

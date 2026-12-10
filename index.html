@@ -31,11 +31,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, confident, professional — a young analyst's portfolio, not a developer's
-   IDEA: a risk register / heat map — the page reads like a well-kept risk report
-   PICTURE: a live 5x5 likelihood x impact heat map with his own risks R1–R3 plotted
-   COLOUR and TYPE: dark graphite ground, warm paper text, heat-map scale as the only colour; IBM Plex Sans + Plex Arabic
-   LAYOUT: sticky nav, hero (identity + matrix), about/focus, projects, education, contact, footer */
 :root{color-scheme:light;--bg:#ffffff;--bg2:#F1F6FB;--card:#ffffff;--line:#E2E8F0;--ink:#0B1B2E;--mute:#475569;
 --g:#3f9b6e;--y:#c9a43a;--o:#d9773c;--r:#cf4b47;--acc:#1E3A5F;--acc-h:#152B47;--sky:#4BA9E0;--sky-soft:#DBEEFB;--sky-tint:rgba(75,169,224,.12);--nav-h:64px}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -103,24 +98,6 @@ nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);fle
 html[lang=ar] .stats dd{text-align:right}
 .stats dd small{font-size:.55em;color:var(--mute);font-weight:500}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.logos{gap:12px}.logos img{height:40px}.logos img[src*=cba]{height:28px}.logos i{height:28px}}
-/* matrix */
-.mx{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;direction:ltr;box-shadow:0 30px 60px -34px rgba(20,25,30,.45)}
-.mx-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;font-size:14px;color:var(--mute)}
-.mx-head b{color:var(--ink);font-size:16px}
-.mx-body{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
-.ylab{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:13px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;aspect-ratio:1}
-.cell{border-radius:6px;position:relative;display:grid;place-items:center;font-size:13px;font-weight:600;color:rgba(0,0,0,.55);opacity:0;animation:in .5s ease forwards}
-@keyframes in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-.pin{position:absolute;inset:auto;min-width:34px;height:26px;padding:0 6px;border-radius:7px;background:#0f1113;color:var(--ink);font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--ink)}
-.xlab{grid-column:2;text-align:center;font-size:13px;color:var(--mute);margin-top:4px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--mute)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:11px;height:11px;border-radius:3px}
-.mx-reg{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px;font-size:14px}
-.mx-reg div{display:flex;gap:10px;align-items:center}
-.mx-reg em{font-style:normal;font-weight:700;width:30px;flex:none}
-.mx-reg s{text-decoration:none;margin-left:auto;font-size:12px;padding:2px 8px;border-radius:999px;color:#111;font-weight:600;white-space:nowrap}
 
 /* focus + cards */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
@@ -185,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 @media(max-width:860px){.hero,.two,.edu,.cols{grid-template-columns:minmax(0,1fr)}.side{justify-self:stretch;width:100%;order:-1;gap:14px;flex-direction:row;align-items:center}.side .portrait{width:116px;flex:none}.side .logos{flex:1;padding:10px;justify-content:center}.side .logos img{max-width:100%;max-height:52px}}
 @media(max-width:600px){:root{--nav-h:104px}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;margin:2px -8px 0;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{padding:8px 10px;font-size:14px;white-space:nowrap}nav .wrap{row-gap:2px;padding-bottom:4px}.who{gap:12px}.photo{width:84px;height:84px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cell{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* =====================================================================
    UX: navbar — clickable states, active section, focus, touch targets
@@ -280,13 +257,23 @@ html.wm-lock{overflow:hidden}
     <p lang="en">I also run a Telegram channel where I solve risk management equations step by step for fellow students.</p>
     <p lang="ar">وأدير قناة على تليجرام أشرح فيها حل معادلات إدارة المخاطر خطوة بخطوة لزملائي الطلاب.</p>
   </div>
-  <div class="focus" id="focus"></div>
+  <div class="focus" id="focus">
+<div class="f"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="38" height="38" rx="10" fill="#f0f2f4" stroke="none"></rect><path d="M20 9l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12v-6z" stroke="#3f9b6e"></path><path d="M16 20l3 3 5-6" stroke="#3f9b6e"></path></svg><div><h3><span lang="en">Governance, Risk &amp; Compliance</span><span lang="ar">الحوكمة والمخاطر والامتثال (GRC)</span></h3><p><span lang="en">Policies, controls and compliance risk and how they protect organisational sustainability.</span><span lang="ar">السياسات والضوابط ومخاطر الامتثال ودورها في استدامة المنظمات.</span></p></div></div>
+<div class="f"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="38" height="38" rx="10" fill="#f0f2f4" stroke="none"></rect><path d="M10 26a10 10 0 1 1 20 0" stroke="#c9a43a"></path><path d="M20 26l5-7" stroke="#c9a43a"></path></svg><div><h3><span lang="en">Operational resilience</span><span lang="ar">المرونة التشغيلية</span></h3><p><span lang="en">Keeping critical services running within tolerance when disruption hits.</span><span lang="ar">استمرار الخدمات الحرجة ضمن الحدود المقبولة وقت الأزمات.</span></p></div></div>
+<div class="f"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="38" height="38" rx="10" fill="#f0f2f4" stroke="none"></rect><path d="M12 20a8 8 0 0 1 14-5" stroke="#e0623f"></path><path d="M27 10v5h-5" stroke="#e0623f"></path><path d="M28 20a8 8 0 0 1-14 5" stroke="#e0623f"></path><path d="M13 30v-5h5" stroke="#e0623f"></path></svg><div><h3><span lang="en">Business continuity</span><span lang="ar">استمرارية الأعمال</span></h3><p><span lang="en">Impact analysis, recovery strategies and continuity planning.</span><span lang="ar">تحليل الأثر على الأعمال، واستراتيجيات التعافي، وخطط الاستمرارية.</span></p></div></div>
+</div>
 </div></section>
 
 <section class="band" id="projects"><div class="wrap">
   <span class="kicker" lang="en">Projects</span><span class="kicker" lang="ar">المشاريع</span>
   <h2 lang="en">Selected work</h2><h2 lang="ar">أعمال مختارة</h2>
-  <div class="cards" id="cards"></div>
+  <div class="cards" id="cards">
+<article class="card feat"><a class="fimg" href="https://alhejjialitawfeeq.github.io/bia-tool/" target="_blank" rel="noopener"><img src="bia-shot.jpg" alt="BIA Tool — Business Impact Analysis web tool screenshot"></a><div class="fbody"><span class="flag"><span lang="en">Featured project</span><span lang="ar">مشروع مميز</span></span><h3><span lang="en">BIA Tool – Business Impact Analysis</span><span lang="ar">أداة تحليل أثر الأعمال (BIA)</span></h3><p><span lang="en">A free bilingual web tool informed by ISO 22301 and ISO/TS 22317 principles. It calculates MTPD and RTO, ranks processes by priority, flags single points of failure and generates a management-ready report.</span><span lang="ar">أداة ويب مجانية بالعربي والإنجليزي، استرشدتُ فيها بمبادئ ISO 22301 وISO/TS 22317. تحسب أقصى مدة توقف مقبولة (MTPD) وهدف وقت الاستعادة (RTO)، وترتّب العمليات حسب الأولوية، وتكشف نقاط الفشل المنفردة، وتُصدر تقريراً جاهزاً للإدارة.</span></p><ul class="pts" lang="en"><li>Calculates MTPD and RTO and ranks processes into priority tiers</li><li>Flags single points of failure and recovery gaps</li><li>Generates a management-ready report with Excel export</li></ul><ul class="pts" lang="ar"><li>تحسب أقصى مدة توقف مقبولة (MTPD) وهدف وقت الاستعادة (RTO)، وترتّب العمليات في مستويات أولوية</li><li>تكشف نقاط الفشل المنفردة وفجوات الاستعادة</li><li>تُصدر تقريراً جاهزاً للإدارة مع تصدير إلى Excel</li></ul><p class="team"><span lang="en">Self-initiated project · Informed by ISO 22301 and ISO/TS 22317</span><span lang="ar">مشروع شخصي · مبني على مبادئ ISO 22301 و ISO/TS 22317</span></p><a class="more" href="https://alhejjialitawfeeq.github.io/bia-tool/" target="_blank" rel="noopener"><span lang="en">Try the tool →</span><span lang="ar">جرّب الأداة ←</span></a><div class="chips"><span class="chip">Business Continuity</span><span class="chip">BIA</span><span class="chip">ISO 22301</span></div></div></article>
+<article class="card"><div class="thumb"><img src="boom-cover.jpg" alt="BOOM project poster — Bed Occupancy Optimization Management"></div><h3><span lang="en">BOOM — Hospital Bed Occupancy Risk Assessment</span><span lang="ar">BOOM — تقييم مخاطر إشغال الأسرّة في مستشفى</span></h3><p><span lang="en">Team risk assessment of a 300-bed hospital in Saudi Arabia, proposing BOOM: a live bed-status and forecasting system to cut bed shortages and discharge delays.</span><span lang="ar">تقييم مخاطر جماعي لمستشفى بسعة 300 سرير في السعودية، مع اقتراح نظام BOOM لعرض حالة الأسرّة والتنبؤ بها لتقليل نقص الأسرّة وتأخر الخروج.</span></p><p class="team"><span lang="en">Team of six · Supervised by Dr. Ahmed Farhan</span><span lang="ar">فريق من ستة أعضاء · بإشراف د. أحمد فرحان</span></p><a class="more" href="BOOM-poster.pdf" target="_blank" rel="noopener"><span lang="en">View the poster →</span><span lang="ar">اعرض البوستر ←</span></a><div class="chips"><span class="chip">Risk assessment</span><span class="chip">Risk appetite</span><span class="chip">EMV</span><span class="chip">RACI</span><span class="chip">Healthcare</span></div></article>
+<article class="card"><div class="thumb"><img src="calc-shot.jpg" alt="Risk Matrix Calculator screenshot"></div><h3><span lang="en">Risk Matrix Calculator</span><span lang="ar">حاسبة مصفوفة المخاطر</span></h3><p><span lang="en">An interactive web tool that scores risks by probability × impact and classifies them into risk levels on a heat map.</span><span lang="ar">أداة ويب تفاعلية تحسب درجة الخطر (الاحتمالية × الأثر) وتصنّفه إلى مستويات على خريطة حرارية.</span></p><a class="more" href="https://alhejji-risk-matrix.netlify.app" target="_blank" rel="noopener"><span lang="en">Open the tool →</span><span lang="ar">افتح الأداة ←</span></a><div class="chips"><span class="chip">Risk assessment</span><span class="chip">HTML/JS</span><span class="chip">Heat map</span></div></article>
+<article class="card"><div class="thumb"><img src="tg-shot.jpg" alt="RM | Ali Tawfeeq Telegram channel"></div><h3><span lang="en">RM | ALI TAWFEEQ — Telegram channel</span><span lang="ar">قناة RM | ALI TAWFEEQ على تليجرام</span></h3><p><span lang="en">Short videos solving risk management equations and homework step by step, such as a Business Impact Analysis (BIA) walkthrough for the Business Continuity Planning course. Followed by 100+ subscribers.</span><span lang="ar">فيديوهات قصيرة أحل فيها معادلات وواجبات إدارة المخاطر خطوة بخطوة، مثل شرح تحليل الأثر على الأعمال (BIA) في مقرر تخطيط استمرارية الأعمال. يتابعها أكثر من 100 مشترك.</span></p><a class="more" href="https://t.me/+LrCfQXjUvYdlNDk0" target="_blank" rel="noopener"><span lang="en">Visit the channel →</span><span lang="ar">زور القناة ←</span></a><div class="chips"><span class="chip">100+ subscribers</span><span class="chip">Teaching</span><span class="chip">Quantitative risk</span></div></article>
+<article class="card"><div class="thumb"><svg viewBox="0 0 150 100" width="150" height="100"><rect x="20" y="14" width="80" height="72" rx="6" fill="#2a2f33"></rect><path d="M34 34h52M34 48h52M34 62h34" stroke="#a3a6a8" stroke-width="5" stroke-linecap="round"></path><circle cx="110" cy="66" r="20" fill="#3f9b6e"></circle><path d="M101 66l6 6 12-13" stroke="#121416" stroke-width="5" fill="none" stroke-linecap="round"></path></svg></div><h3><span lang="en">Compliance Risk &amp; Organisational Sustainability</span><span lang="ar">مخاطر الامتثال وأثرها على استدامة المنظمات</span></h3><p><span lang="en">GRC course group research on how compliance risk affects the long-term sustainability of organisations: key concepts, principles, challenges and best practices. Team of seven, course instructor Dr. Othman Alowaid.</span><span lang="ar">مشروع بحثي جماعي في مقرر الحوكمة والمخاطر والامتثال عن أثر مخاطر الامتثال على استدامة المنظمات: المفاهيم والمبادئ والتحديات وأفضل الممارسات. فريق من سبعة أعضاء، أستاذ المقرر د. عثمان العويد.</span></p><a class="more" href="GRC-compliance-risk-report.pdf" target="_blank" rel="noopener"><span lang="en">Read the report →</span><span lang="ar">اقرأ التقرير ←</span></a><div class="chips"><span class="chip">GRC</span><span class="chip">Research</span><span class="chip">Teamwork</span></div></article>
+</div>
 </div></section>
 
 <section class="band alt" id="education"><div class="wrap">
@@ -307,11 +294,18 @@ html.wm-lock{overflow:hidden}
     </div>
   </div>
   <div class="cols one">
-    <div><h3 lang="en">Certifications &amp; training</h3><h3 lang="ar">الشهادات والدورات</h3><ul class="list certs" id="certs"></ul></div>
+    <div><h3 lang="en">Certifications &amp; training</h3><h3 lang="ar">الشهادات والدورات</h3><ul class="list certs" id="certs">
+<li><span><span lang="en">Understanding and Managing Risk</span><span lang="ar">فهم المخاطر وإدارتها</span> · <span style="color:var(--mute)"><span lang="en">OpenLearn</span><span lang="ar">OpenLearn</span></span></span><small><span lang="en">Sep 2026</span><span lang="ar">سبتمبر 2026</span></small></li>
+<li><span><span lang="en">Financial and Profitability Analysis — virtual work experience (7 h)</span><span lang="ar">التحليل المالي وتحليل الربحية — تجربة عمل افتراضية (7 ساعات)</span> · <span style="color:var(--mute)"><span lang="en">Misk × BCG</span><span lang="ar">مسك × BCG</span></span> <a class="view" href="cert-misk-bcg-financial-analysis.pdf" target="_blank" rel="noopener"><span lang="en">View</span><span lang="ar">عرض الشهادة</span></a> <a class="view" href="https://vwe.misk.org.sa/courses/verify?serial=VC-QAKMMRZS" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="ar">التحقق</span></a></span><small><span lang="en">Jun 2026</span><span lang="ar">يونيو 2026</span></small></li>
+<li><span><span lang="en">Operational Risk Analysis — virtual work experience (7 h)</span><span lang="ar">تحليل المخاطر التشغيلية — تجربة عمل افتراضية (7 ساعات)</span> · <span style="color:var(--mute)"><span lang="en">Misk × SIDF</span><span lang="ar">مسك × صندوق التنمية الصناعية</span></span> <a class="view" href="cert-misk-sidf-operational-risk.pdf" target="_blank" rel="noopener"><span lang="en">View</span><span lang="ar">عرض الشهادة</span></a> <a class="view" href="https://vwe.misk.org.sa/courses/verify?serial=VC-SAUL9PHA" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="ar">التحقق</span></a></span><small><span lang="en">Jun 2026</span><span lang="ar">يونيو 2026</span></small></li>
+<li><span><span lang="en">Project Management and Risk Fundamentals</span><span lang="ar">أساسيات إدارة المشاريع والمخاطر</span> · <span style="color:var(--mute)"><span lang="en">Coursera</span><span lang="ar">Coursera</span></span></span><small><span lang="en">Jun 2026</span><span lang="ar">يونيو 2026</span></small></li>
+<li><span><span lang="en">Risk Management</span><span lang="ar">إدارة المخاطر</span> · <span style="color:var(--mute)"><span lang="en">Doroob</span><span lang="ar">دروب</span></span></span><small><span lang="en">Jun 2026</span><span lang="ar">يونيو 2026</span></small></li>
+<li><span><span lang="en">Excel Yellow Belt</span><span lang="ar">الحزام الأصفر في إكسل</span> · <span style="color:var(--mute)"><span lang="en">McGraw Hill</span><span lang="ar">McGraw Hill</span></span> <a class="view" href="https://certificates.simnetonline.com/01a338da-5ac5-4a52-99ba-2df624de96d4" target="_blank" rel="noopener"><span lang="en">View</span><span lang="ar">عرض الشهادة</span></a></span><small><span lang="en">Nov 2024</span><span lang="ar">نوفمبر 2024</span></small></li>
+</ul></div>
   </div>
   <div class="cols">
-    <div><h3 lang="en">Technical skills</h3><h3 lang="ar">المهارات التقنية</h3><div class="skills" id="tskills"></div></div>
-    <div><h3 lang="en">Soft skills</h3><h3 lang="ar">المهارات الشخصية</h3><div class="skills" id="sskills"></div></div>
+    <div><h3 lang="en">Technical skills</h3><h3 lang="ar">المهارات التقنية</h3><div class="skills" id="tskills"><span><span lang="en">Microsoft Excel (Yellow Belt)</span><span lang="ar">مايكروسوفت إكسل (الحزام الأصفر)</span></span><span><span lang="en">Risk assessment</span><span lang="ar">تقييم المخاطر</span></span><span><span lang="en">SWOT analysis</span><span lang="ar">تحليل SWOT</span></span><span><span lang="en">GRC fundamentals</span><span lang="ar">أساسيات GRC</span></span><span><span lang="en">Decision analysis</span><span lang="ar">تحليل القرار</span></span><span><span lang="en">Basic ERP exposure</span><span lang="ar">معرفة أساسية بأنظمة ERP</span></span></div></div>
+    <div><h3 lang="en">Soft skills</h3><h3 lang="ar">المهارات الشخصية</h3><div class="skills" id="sskills"><span><span lang="en">Communication</span><span lang="ar">التواصل</span></span><span><span lang="en">Critical thinking</span><span lang="ar">التفكير النقدي</span></span><span><span lang="en">Problem-solving</span><span lang="ar">حل المشكلات</span></span><span><span lang="en">Emotional intelligence</span><span lang="ar">الذكاء العاطفي</span></span><span><span lang="en">Teamwork &amp; collaboration</span><span lang="ar">العمل الجماعي والتعاون</span></span></div></div>
   </div>
   <div class="cols one"><div><h3 lang="en">Languages</h3><h3 lang="ar">اللغات</h3><div class="skills"><span><span lang="en">Arabic — Native</span><span lang="ar">العربية — اللغة الأم</span></span><span><span lang="en">English — Professional working proficiency</span><span lang="ar">الإنجليزية — كفاءة مهنية</span></span></div></div></div>
 </div></section>
@@ -336,65 +330,6 @@ html.wm-lock{overflow:hidden}
 
 <script>
 {
-  const col = s => s<=4?'var(--g)':s<=9?'var(--y)':s<=14?'var(--o)':'var(--r)';
-  const icon = p => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="38" height="38" rx="10" fill="#f0f2f4" stroke="none"/>${p}</svg>`;
-  const focus=[
-    {p:'<path d="M20 9l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12v-6z" stroke="#3f9b6e"/><path d="M16 20l3 3 5-6" stroke="#3f9b6e"/>',en:['Governance, Risk & Compliance','Policies, controls and compliance risk and how they protect organisational sustainability.'],ar:['الحوكمة والمخاطر والامتثال (GRC)','السياسات والضوابط ومخاطر الامتثال ودورها في استدامة المنظمات.']},
-    {p:'<path d="M10 26a10 10 0 1 1 20 0" stroke="#c9a43a"/><path d="M20 26l5-7" stroke="#c9a43a"/>',en:['Operational resilience','Keeping critical services running within tolerance when disruption hits.'],ar:['المرونة التشغيلية','استمرار الخدمات الحرجة ضمن الحدود المقبولة وقت الأزمات.']},
-    {p:'<path d="M12 20a8 8 0 0 1 14-5" stroke="#e0623f"/><path d="M27 10v5h-5" stroke="#e0623f"/><path d="M28 20a8 8 0 0 1-14 5" stroke="#e0623f"/><path d="M13 30v-5h5" stroke="#e0623f"/>',en:['Business continuity','Impact analysis, recovery strategies and continuity planning.'],ar:['استمرارية الأعمال','تحليل الأثر على الأعمال، واستراتيجيات التعافي، وخطط الاستمرارية.']}
-  ];
-  document.getElementById('focus').innerHTML=focus.map(f=>`<div class="f">${icon(f.p)}<div><h3><span lang="en">${f.en[0]}</span><span lang="ar">${f.ar[0]}</span></h3><p><span lang="en">${f.en[1]}</span><span lang="ar">${f.ar[1]}</span></p></div></div>`).join('');
-
-  const mini=()=>{let s='<svg viewBox="0 0 150 100" width="150" height="100">';for(let l=0;l<5;l++)for(let i=0;i<5;i++){const v=(5-l)*(i+1);s+=`<rect x="${i*30+2}" y="${l*20+1}" width="26" height="17" rx="3" fill="${col(v).replace('var(','').replace(')','')}"/>`}return s+'</svg>'};
-  const colHex={'--g':'#3f9b6e','--y':'#c9a43a','--o':'#d9773c','--r':'#cf4b47'};
-  const miniSvg=mini().replace(/fill="(--\w)"/g,(m,k)=>`fill="${colHex[k]}"`);
-  const boom={
-    en:{t:'BOOM — Hospital Bed Occupancy Risk Assessment',d:'Team risk assessment of a 300-bed hospital in Saudi Arabia, proposing BOOM: a live bed-status and forecasting system to cut bed shortages and discharge delays.',
-      pts:['5 bed-occupancy risks identified and scored on a 5×5 matrix','Risk appetite, capacity and tolerance defined in SAR','EMV sensitivity analysis: SAR 490K modelled loss reduction','Treatments with owners (RACI) and a 4-week pilot plan'],team:'Team of six · Supervised by Dr. Ahmed Farhan',link:'View the poster'},
-    ar:{t:'BOOM — تقييم مخاطر إشغال الأسرّة في مستشفى',d:'تقييم مخاطر جماعي لمستشفى بسعة 300 سرير في السعودية، مع اقتراح نظام BOOM لعرض حالة الأسرّة والتنبؤ بها لتقليل نقص الأسرّة وتأخر الخروج.',
-      pts:['تحديد 5 مخاطر في إشغال الأسرّة وتقييمها على مصفوفة 5×5','تحديد شهية المخاطر والقدرة على تحمّلها وحدود التحمّل بالريال','تحليل حساسية القيمة النقدية المتوقعة (EMV): خفض متوقع للخسائر 490 ألف ريال','خطط معالجة بمسؤوليات واضحة (RACI) وخطة تجريبية لمدة 4 أسابيع'],team:'فريق من ستة أعضاء · بإشراف د. أحمد فرحان',link:'اعرض البوستر'},
-    chips:['Risk assessment','Risk appetite','EMV','RACI','Healthcare']};
-  const bl=(o,l)=>`<span lang="${l}">${o}</span>`;
-  const bia={
-    en:{t:'BIA Tool – Business Impact Analysis',d:'A free bilingual web tool informed by ISO 22301 and ISO/TS 22317 principles. It calculates MTPD and RTO, ranks processes by priority, flags single points of failure and generates a management-ready report.',
-      pts:['Calculates MTPD and RTO and ranks processes into priority tiers','Flags single points of failure and recovery gaps','Generates a management-ready report with Excel export'],team:'Self-initiated project · Informed by ISO 22301 and ISO/TS 22317',link:'Try the tool'},
-    ar:{t:'أداة تحليل أثر الأعمال (BIA)',d:'أداة ويب مجانية بالعربي والإنجليزي، استرشدتُ فيها بمبادئ ISO 22301 وISO/TS 22317. تحسب أقصى مدة توقف مقبولة (MTPD) وهدف وقت الاستعادة (RTO)، وترتّب العمليات حسب الأولوية، وتكشف نقاط الفشل المنفردة، وتُصدر تقريراً جاهزاً للإدارة.',
-      pts:['تحسب أقصى مدة توقف مقبولة (MTPD) وهدف وقت الاستعادة (RTO)، وترتّب العمليات في مستويات أولوية','تكشف نقاط الفشل المنفردة وفجوات الاستعادة','تُصدر تقريراً جاهزاً للإدارة مع تصدير إلى Excel'],team:'مشروع شخصي · مبني على مبادئ ISO 22301 و ISO/TS 22317',link:'جرّب الأداة'},
-    url:'https://alhejjialitawfeeq.github.io/bia-tool/',chips:['Business Continuity','BIA','ISO 22301']};
-  const feature=`<article class="card feat"><a class="fimg" href="${bia.url}" target="_blank" rel="noopener"><img src="bia-shot.jpg" alt="BIA Tool — Business Impact Analysis web tool screenshot"></a><div class="fbody"><span class="flag">${bl('Featured project','en')}${bl('مشروع مميز','ar')}</span><h3>${bl(bia.en.t,'en')}${bl(bia.ar.t,'ar')}</h3><p>${bl(bia.en.d,'en')}${bl(bia.ar.d,'ar')}</p><ul class="pts" lang="en">${bia.en.pts.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="pts" lang="ar">${bia.ar.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="team">${bl(bia.en.team,'en')}${bl(bia.ar.team,'ar')}</p><a class="more" href="${bia.url}" target="_blank" rel="noopener"><span lang="en">${bia.en.link} →</span><span lang="ar">${bia.ar.link} ←</span></a><div class="chips">${bia.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div></article>`;
-  const projects=[
-    {thumb:'<img src="boom-cover.jpg" alt="BOOM project poster — Bed Occupancy Optimization Management">',url:'BOOM-poster.pdf',
-     en:[boom.en.t,boom.en.d,boom.en.link],ar:[boom.ar.t,boom.ar.d,boom.ar.link],team:[boom.en.team,boom.ar.team],chips:boom.chips},
-    {thumb:'<img src="calc-shot.jpg" alt="Risk Matrix Calculator screenshot">',url:'https://alhejji-risk-matrix.netlify.app',
-     en:['Risk Matrix Calculator','An interactive web tool that scores risks by probability × impact and classifies them into risk levels on a heat map.','Open the tool'],
-     ar:['حاسبة مصفوفة المخاطر','أداة ويب تفاعلية تحسب درجة الخطر (الاحتمالية × الأثر) وتصنّفه إلى مستويات على خريطة حرارية.','افتح الأداة'],
-     chips:['Risk assessment','HTML/JS','Heat map']},
-    {thumb:'<img src="tg-shot.jpg" alt="RM | Ali Tawfeeq Telegram channel">',url:'https://t.me/+LrCfQXjUvYdlNDk0',
-     en:['RM | ALI TAWFEEQ — Telegram channel','Short videos solving risk management equations and homework step by step, such as a Business Impact Analysis (BIA) walkthrough for the Business Continuity Planning course. Followed by 100+ subscribers.','Visit the channel'],
-     ar:['قناة RM | ALI TAWFEEQ على تليجرام','فيديوهات قصيرة أحل فيها معادلات وواجبات إدارة المخاطر خطوة بخطوة، مثل شرح تحليل الأثر على الأعمال (BIA) في مقرر تخطيط استمرارية الأعمال. يتابعها أكثر من 100 مشترك.','زور القناة'],
-     chips:['100+ subscribers','Teaching','Quantitative risk']},
-    {thumb:'<svg viewBox="0 0 150 100" width="150" height="100"><rect x="20" y="14" width="80" height="72" rx="6" fill="#2a2f33"/><path d="M34 34h52M34 48h52M34 62h34" stroke="#a3a6a8" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="66" r="20" fill="#3f9b6e"/><path d="M101 66l6 6 12-13" stroke="#121416" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',url:'GRC-compliance-risk-report.pdf',
-     en:['Compliance Risk & Organisational Sustainability','GRC course group research on how compliance risk affects the long-term sustainability of organisations: key concepts, principles, challenges and best practices. Team of seven, course instructor Dr. Othman Alowaid.','Read the report'],
-     ar:['مخاطر الامتثال وأثرها على استدامة المنظمات','مشروع بحثي جماعي في مقرر الحوكمة والمخاطر والامتثال عن أثر مخاطر الامتثال على استدامة المنظمات: المفاهيم والمبادئ والتحديات وأفضل الممارسات. فريق من سبعة أعضاء، أستاذ المقرر د. عثمان العويد.','اقرأ التقرير'],
-     chips:['GRC','Research','Teamwork']}
-  ];
-  document.getElementById('cards').innerHTML=feature+projects.map(p=>`<article class="card"><div class="thumb">${p.thumb}</div><h3><span lang="en">${p.en[0]}</span><span lang="ar">${p.ar[0]}</span></h3><p><span lang="en">${p.en[1]}</span><span lang="ar">${p.ar[1]}</span></p>${p.team?`<p class="team">${bl(p.team[0],'en')}${bl(p.team[1],'ar')}</p>`:''}${p.url?`<a class="more" href="${p.url}" target="_blank" rel="noopener"><span lang="en">${p.en[2]} →</span><span lang="ar">${p.ar[2]} ←</span></a>`:''}<div class="chips">${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></article>`).join('');
-
-  const chipList=a=>a.map(x=>`<span><span lang="en">${x[0]}</span><span lang="ar">${x[1]}</span></span>`).join('');
-  const tskills=[['Microsoft Excel (Yellow Belt)','مايكروسوفت إكسل (الحزام الأصفر)'],['Risk assessment','تقييم المخاطر'],['SWOT analysis','تحليل SWOT'],['GRC fundamentals','أساسيات GRC'],['Decision analysis','تحليل القرار'],['Basic ERP exposure','معرفة أساسية بأنظمة ERP']];
-  const sskills=[['Communication','التواصل'],['Critical thinking','التفكير النقدي'],['Problem-solving','حل المشكلات'],['Emotional intelligence','الذكاء العاطفي'],['Teamwork & collaboration','العمل الجماعي والتعاون']];
-  document.getElementById('tskills').innerHTML=chipList(tskills);
-  document.getElementById('sskills').innerHTML=chipList(sskills);
-  const certs=[
-    ['Understanding and Managing Risk','فهم المخاطر وإدارتها','OpenLearn','OpenLearn','Sep 2026','سبتمبر 2026',''],
-    ['Financial and Profitability Analysis — virtual work experience (7 h)','التحليل المالي وتحليل الربحية — تجربة عمل افتراضية (7 ساعات)','Misk × BCG','مسك × BCG','Jun 2026','يونيو 2026','cert-misk-bcg-financial-analysis.pdf','https://vwe.misk.org.sa/courses/verify?serial=VC-QAKMMRZS'],
-    ['Operational Risk Analysis — virtual work experience (7 h)','تحليل المخاطر التشغيلية — تجربة عمل افتراضية (7 ساعات)','Misk × SIDF','مسك × صندوق التنمية الصناعية','Jun 2026','يونيو 2026','cert-misk-sidf-operational-risk.pdf','https://vwe.misk.org.sa/courses/verify?serial=VC-SAUL9PHA'],
-    ['Project Management and Risk Fundamentals','أساسيات إدارة المشاريع والمخاطر','Coursera','Coursera','Jun 2026','يونيو 2026',''],
-    ['Risk Management','إدارة المخاطر','Doroob','دروب','Jun 2026','يونيو 2026',''],
-    ['Excel Yellow Belt','الحزام الأصفر في إكسل','McGraw Hill','McGraw Hill','Nov 2024','نوفمبر 2024','https://certificates.simnetonline.com/01a338da-5ac5-4a52-99ba-2df624de96d4']
-  ];
-  document.getElementById('certs').innerHTML=certs.map(c=>`<li><span><span lang="en">${c[0]}</span><span lang="ar">${c[1]}</span> · <span style="color:var(--mute)"><span lang="en">${c[2]}</span><span lang="ar">${c[3]}</span></span>${c[6]?` <a class="view" href="${c[6]}" target="_blank" rel="noopener"><span lang="en">View</span><span lang="ar">عرض الشهادة</span></a>`:''}${c[7]?` <a class="view" href="${c[7]}" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="ar">التحقق</span></a>`:''}</span><small><span lang="en">${c[4]}</span><span lang="ar">${c[5]}</span></small></li>`).join('');
-
   const root=document.documentElement;
   const setLang=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('lang',l)}catch(e){}};
   let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}

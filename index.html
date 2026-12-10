@@ -37,10 +37,10 @@
    COLOUR and TYPE: dark graphite ground, warm paper text, heat-map scale as the only colour; IBM Plex Sans + Plex Arabic
    LAYOUT: sticky nav, hero (identity + matrix), about/focus, projects, education, contact, footer */
 :root{color-scheme:light;--bg:#ffffff;--bg2:#F1F6FB;--card:#ffffff;--line:#E2E8F0;--ink:#0B1B2E;--mute:#475569;
---g:#3f9b6e;--y:#c9a43a;--o:#d9773c;--r:#cf4b47;--acc:#1E3A5F;--acc-h:#152B47;--sky:#4BA9E0;--sky-soft:#DBEEFB}
+--g:#3f9b6e;--y:#c9a43a;--o:#d9773c;--r:#cf4b47;--acc:#1E3A5F;--acc-h:#152B47;--sky:#4BA9E0;--sky-soft:#DBEEFB;--sky-tint:rgba(75,169,224,.12);--nav-h:64px}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 html[lang=ar] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;line-height:1.75}
 html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none!important}
@@ -64,9 +64,8 @@ nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);fle
 .brand i{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--g),var(--y) 40%,var(--o) 70%,var(--r))}
 .links{display:flex;gap:2px;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
-.links a:hover{color:var(--ink);background:var(--card)}
 .lang{font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
-.lang:hover{border-color:var(--sky);background:var(--sky-soft)}
+/* (nav interaction states live in the "UX: navbar" section at the end of this stylesheet) */
 :focus-visible{outline:2px solid var(--sky);outline-offset:3px}
 
 /* hero */
@@ -185,8 +184,54 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 @media(max-width:860px){.hero,.two,.edu,.cols{grid-template-columns:minmax(0,1fr)}.side{justify-self:stretch;width:100%;order:-1;gap:14px;flex-direction:row;align-items:center}.side .portrait{width:116px;flex:none}.side .logos{flex:1;padding:10px;justify-content:center}.side .logos img{max-width:100%;max-height:52px}}
-@media(max-width:600px){html{scroll-padding-top:112px}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;margin:2px -8px 0;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{padding:8px 10px;font-size:14px;white-space:nowrap}nav .wrap{row-gap:2px;padding-bottom:4px}.who{gap:12px}.photo{width:84px;height:84px}}
+@media(max-width:600px){:root{--nav-h:104px}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;margin:2px -8px 0;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{padding:8px 10px;font-size:14px;white-space:nowrap}nav .wrap{row-gap:2px;padding-bottom:4px}.who{gap:12px}.photo{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cell{animation:none;opacity:1}}
+
+/* =====================================================================
+   UX: navbar — clickable states, active section, focus, touch targets
+   --nav-h is a CSS fallback; ux.js overwrites it with the measured nav height.
+   ===================================================================== */
+.band[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
+.links a{position:relative;display:inline-flex;align-items:center;cursor:pointer;transition:color .2s ease,background-color .2s ease}
+.links a::after{content:"";position:absolute;inset-inline:12px;bottom:6px;height:2px;border-radius:2px;background:var(--sky);transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
+.links a.active{color:var(--acc)}
+.links a.active::after{transform:scaleX(1)}
+.links a:focus-visible{outline:2px solid var(--sky);outline-offset:-2px;color:var(--acc);background:var(--sky-tint)}
+.lang{border-color:var(--acc);color:var(--acc);transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.lang:focus-visible{outline-offset:3px}
+@media(hover:hover){
+  .links a:hover{color:var(--acc);background:var(--sky-tint)}
+  .links a:hover::after{transform:scaleX(1)}
+  .lang:hover{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(30,58,95,.55)}
+}
+.lang:active{transform:none;box-shadow:none}
+@media(max-width:600px){.links a{min-height:44px}.links a::after{inset-inline:10px;bottom:5px}.lang{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.links a,.links a::after,.lang{transition:none}.lang:hover{transform:none}}
+
+/* =====================================================================
+   UX: welcome modal (markup + logic in ux.js)
+   ===================================================================== */
+.wm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.wm[hidden]{display:none}
+.wm-backdrop{position:absolute;inset:0;background:rgba(11,27,46,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+.wm-card{position:relative;width:min(100%,480px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:30px 28px 22px;box-shadow:0 30px 60px -24px rgba(11,27,46,.5);opacity:0;transform:scale(.94) translateY(8px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.wm-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--g),var(--y) 40%,var(--o) 70%,var(--r))}
+.wm-card:focus{outline:none}
+.wm.is-open .wm-backdrop{opacity:1}
+.wm.is-open .wm-card{opacity:1;transform:none}
+.wm-x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.wm-x:hover{background:var(--sky-tint);color:var(--acc)}
+.wm-x svg{width:20px;height:20px}
+.wm-card h2{font-size:clamp(22px,4.6vw,26px);line-height:1.3;margin:0 0 12px;padding-inline-end:40px}
+.wm-card p{color:var(--mute);margin:0 0 22px}
+.wm-card .btns{margin-top:0}
+.wm-card .btn{cursor:pointer;font:inherit;font-weight:600;color:inherit;background:var(--card);transition:background-color .2s ease,border-color .2s ease}
+.wm-card .btn.main{color:#fff;background:var(--acc)}
+.wm-lang{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html.wm-lock{overflow:hidden}
+@media(max-width:600px){.wm-card{padding:28px 20px 18px}.wm-card .btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.wm-backdrop,.wm-card{transition:none}.wm-card{transform:none}}
 </style>
 </head>
 <body>
@@ -357,5 +402,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
   document.getElementById('lang').addEventListener('click',()=>setLang(root.lang==='ar'?'en':'ar'));
 }
 </script>
+<script src="ux.js" defer></script>
 </body>
 </html>
